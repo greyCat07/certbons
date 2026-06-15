@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CertBonus Countdown</title>
+  <style>
+    @keyframes pageFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes tickPulse {
+      0% {
+        transform: scale(1);
+        color: white;
+      }
+      50% {
+        transform: scale(1.12);
+        color: #67e8f9;
+      }
+      100% {
+        transform: scale(1);
+        color: white;
+      }
+    }
+
+    @keyframes shimmer {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(220%);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes auroraShift {
+      0% {
+        background-position: 0% 50%, 50% 50%, 50% 50%;
+      }
+      50% {
+        background-position: 100% 50%, 35% 65%, 65% 35%;
+      }
+      100% {
+        background-position: 0% 50%, 50% 50%, 50% 50%;
+      }
+    }
+
+    @keyframes floatBlobOne {
+      0% {
+        transform: translate3d(-8%, -6%, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(10%, 8%, 0) scale(1.12);
+      }
+      100% {
+        transform: translate3d(-8%, -6%, 0) scale(1);
+      }
+    }
+
+    @keyframes floatBlobTwo {
+      0% {
+        transform: translate3d(6%, 4%, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-12%, -10%, 0) scale(1.08);
+      }
+      100% {
+        transform: translate3d(6%, 4%, 0) scale(1);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background:
+        linear-gradient(120deg, #0f172a 0%, #1d4ed8 32%, #0ea5e9 68%, #f8fafc 100%),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.26) 0%, transparent 28%),
+        radial-gradient(circle at 80% 30%, rgba(125, 211, 252, 0.22) 0%, transparent 24%);
+      background-size: 200% 200%, 100% 100%, 100% 100%;
+      animation: auroraShift 16s ease-in-out infinite;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 42vw;
+      height: 42vw;
+      border-radius: 50%;
+      filter: blur(32px);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body::before {
+      top: -10vw;
+      left: -8vw;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(147, 197, 253, 0.18) 38%, transparent 72%);
+      animation: floatBlobOne 18s ease-in-out infinite;
+    }
+
+    body::after {
+      right: -10vw;
+      bottom: -14vw;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.48) 0%, rgba(59, 130, 246, 0.2) 36%, transparent 70%);
+      animation: floatBlobTwo 22s ease-in-out infinite;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.2);
+      padding: 30px;
+      animation: pageFade 0.7s ease-out;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 25px;
+      animation: riseIn 0.6s ease-out 0.1s both;
+    }
+
+    .title h1 {
+      font-size: 32px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .title p {
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: #0f172a;
+      color: white;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: riseIn 0.55s ease-out both;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.22);
+    }
+
+    .card:nth-child(1) {
+      animation-delay: 0.12s;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.28s;
+    }
+
+    .card:nth-child(4) {
+      animation-delay: 0.36s;
+    }
+
+    .card .value {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: inline-block;
+      transform-origin: center;
+    }
+
+    .card .value.tick {
+      animation: tickPulse 0.35s ease;
+    }
+
+    .card .label {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .progress-section {
+      margin-bottom: 25px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 100%);
+      transition: width 0.5s ease;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: shimmer 2.2s linear infinite;
+    }
+
+    .done-message {
+      margin-top: 20px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+
+    .done-message.show {
+      display: block;
+      animation: popIn 0.45s ease-out;
+    }
+
+    @media (max-width: 600px) {
+      body::before,
+      body::after {
+        width: 72vw;
+        height: 72vw;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .title h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">
+      <h1>💲CertBonus Countdown💲</h1>
+      <p>80k</p>
+    </div>
+
+
+    <div class="countdown-grid">
+      <div class="card">
+        <div class="value" id="days">00</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="card">
+        <div class="value" id="hours">00</div>
+        <div class="label">Hours</div>
+      </div>
+      <div class="card">
+        <div class="value" id="minutes">00</div>
+        <div class="label">Minutes</div>
+      </div>
+      <div class="card">
+        <div class="value" id="seconds">00</div>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-header">
+        <span>Progress</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="done-message" id="doneMessage">
+      Countdown finished 🎉
+    </div>
+  </div>
+
+<script>
+  let targetDate = new Date("2026-07-14T23:59:59");
+
+  function setAnimatedValue(id, nextValue) {
+    const element = document.getElementById(id);
+    if (element.textContent === nextValue) {
+      return;
+    }
+
+    element.textContent = nextValue;
+    element.classList.remove("tick");
+    void element.offsetWidth;
+    element.classList.add("tick");
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    const doneMessage = document.getElementById("doneMessage");
+
+    if (diff <= 0) {
+      setAnimatedValue("days", "00");
+      setAnimatedValue("hours", "00");
+      setAnimatedValue("minutes", "00");
+      setAnimatedValue("seconds", "00");
+      document.getElementById("progressFill").style.width = "100%";
+      document.getElementById("progressText").textContent = "100%";
+      doneMessage.classList.add("show");
+      return;
+    }
+
+    doneMessage.classList.remove("show");
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    setAnimatedValue("days", String(days).padStart(2, "0"));
+    setAnimatedValue("hours", String(hours).padStart(2, "0"));
+    setAnimatedValue("minutes", String(minutes).padStart(2, "0"));
+    setAnimatedValue("seconds", String(seconds).padStart(2, "0"));
+
+    // Progress (optional simple version)
+    const startDate = new Date("2026-06-15T00:00:00"); // today example
+    const totalDuration = targetDate - startDate;
+    const elapsed = now - startDate;
+
+    let progress = (elapsed / totalDuration) * 100;
+    if (progress < 0) progress = 0;
+    if (progress > 100) progress = 100;
+
+    document.getElementById("progressFill").style.width = progress + "%";
+    document.getElementById("progressText").textContent = Math.round(progress) + "%";
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
